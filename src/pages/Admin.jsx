@@ -3,6 +3,8 @@ import {
   getShipments,
   deleteShipment,
 } from "../services/shipmentService";
+import { getDrivers } from "../services/driverService";
+import { updateShipment } from "../services/shipmentService";
 
 import { updateShipmentWithNotification } from "../utils/shipmentActions";
 import { generateInvoice, } from "../utils/generateInvoice";
@@ -15,11 +17,13 @@ import UploadDocument from "../components/UploadDocument";
 import UserManager from "../components/UserManager";
 import ActivityLogs from "../components/ActivityLogs";
 import TicketManager from "../components/TicketManager";
+import DriverManager from "../components/DriverManager";
 
 function Admin() {
   const [shipments, setShipments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [drivers, setDrivers] = useState([]);
 
   const fetchData = async () => {
     try {
@@ -33,8 +37,17 @@ function Admin() {
   };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+  const loadData = async () => {
+    await fetchData();
+
+    const driverData =
+      await getDrivers();
+
+    setDrivers(driverData);
+  };
+
+  loadData();
+}, []);
 
   const handleStatusChange = async (
     shipment,
@@ -324,6 +337,10 @@ const topDestinations =
               <th className="p-3">
                Documents
               </th>
+
+              <th className="p-3 text-left">
+               Driver
+              </th>
             </tr>
           </thead>
 
@@ -467,6 +484,51 @@ const topDestinations =
     onUploaded={fetchData}
   />
 </td>
+
+<td className="p-3">
+
+  <select
+    value={shipment.driverId || ""}
+
+    onChange={async (e) => {
+
+      const driver =
+        drivers.find(
+          d => d.id === e.target.value
+        );
+
+      if (!driver) return;
+
+      await updateShipment(
+        shipment.id,
+        {
+          driverId: driver.id,
+          driverName: driver.name,
+        }
+      );
+
+      fetchData();
+    }}
+
+    className="border rounded p-2"
+  >
+
+    <option value="">
+      Assign Driver
+    </option>
+
+    {drivers.map(driver => (
+      <option
+        key={driver.id}
+        value={driver.id}
+      >
+        {driver.name}
+      </option>
+    ))}
+
+  </select>
+
+</td>
                 </tr>
               )
             )}
@@ -496,7 +558,9 @@ const topDestinations =
         <QuotesManager />
         </div>
 
-
+        <div className="mt-10">
+        <DriverManager />
+        </div>
 
       </div>
     </div>

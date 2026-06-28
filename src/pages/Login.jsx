@@ -7,17 +7,6 @@ import { toast } from "react-toastify";
 import { Helmet } from "react-helmet-async";
 import logo from "../assets/logo.png";
 
-<Helmet>
-  <title>
-    Track Shipment | SureWay Express
-  </title>
-
-  <meta
-    name="description"
-    content="Track your shipment in real time with SureWay Express."
-  />
-</Helmet>
-
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] =
@@ -54,7 +43,10 @@ function Login() {
 
       if (role === "admin") {
         navigate("/admin");
-      } else {
+      } 
+      else if (role === "driver") {
+      navigate("/driver"); }
+      else {
         navigate("/dashboard");
       }
 
@@ -68,6 +60,20 @@ function Login() {
   };
 
   return (
+ <>
+    <Helmet>
+  <title>
+    Track Shipment | SureWay Express
+  </title>
+
+  <meta
+    name="description"
+    content="Track your shipment in real time with SureWay Express."
+  />
+</Helmet>
+
+
+
     <div className="min-h-screen bg-linear-to-r from-blue-950 to-blue-700 flex items-center justify-center p-6">
 
       <div className="bg-white rounded-2xl shadow-2xl overflow-hidden max-w-6xl w-full grid md:grid-cols-2">
@@ -238,6 +244,7 @@ function Login() {
       </div>
 
     </div>
+    </>
   );
 }
 

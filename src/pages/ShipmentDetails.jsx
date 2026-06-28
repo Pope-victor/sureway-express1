@@ -154,6 +154,17 @@ return (
               </h3>
             </div>
 
+            <div>
+  <p className="text-gray-500">
+    Assigned Driver
+  </p>
+
+  <p className="font-semibold">
+    {shipment.driverName ||
+      "Not Assigned"}
+  </p>
+</div>
+
           </div>
 
         </div>

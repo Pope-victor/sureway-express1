@@ -13,6 +13,7 @@ import Support from "./pages/Support";
 import ForgotPassword from "./pages/ForgotPassword";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Terms from "./pages/Terms";
+import DriverDashboard from "./pages/DriverDashboard";
 
 // Protected Pages
 import CustomerDashboard from "./pages/CustomerDashboard";
@@ -128,6 +129,15 @@ export default function App() {
             </AdminRoute>
           }
         />
+
+        <Route
+  path="/driver"
+  element={
+    <ProtectedRoute>
+      <DriverDashboard />
+    </ProtectedRoute>
+  }
+/>
 
         <Route
   path="/dashboard"
